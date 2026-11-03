@@ -1,4 +1,9 @@
 package com.mrblue.BarberHub.barberbarbershop.dto;
 
-public class BarberBarbershopRequest {
-}
+import java.math.BigDecimal;
+
+public record BarberBarbershopRequest(
+        Long barberId,
+        Long barbershopId,
+        BigDecimal commissionPercentage
+) {}
