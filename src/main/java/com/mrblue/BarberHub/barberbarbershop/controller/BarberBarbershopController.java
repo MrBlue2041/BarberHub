@@ -1,56 +1,80 @@
-package com.mrblue.BarberHub.barber.controller;
-import com.mrblue.BarberHub.barber.entity.Barber;
-import com.mrblue.BarberHub.barber.service.BarberService;
+
+package com.mrblue.BarberHub.barberbarbershop.controller;
+
+import com.mrblue.BarberHub.barberbarbershop.dto.BarberBarbershopRequest;
+import com.mrblue.BarberHub.barberbarbershop.dto.BarberBarbershopResponse;
+import com.mrblue.BarberHub.barberbarbershop.dto.BarberBarbershopUpdateRequest;
+import com.mrblue.BarberHub.barberbarbershop.entity.BarberBarbershop;
+import com.mrblue.BarberHub.barberbarbershop.service.BarberBarbershopService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
 import java.util.List;
 
 @RestController
-@RequestMapping(path = "/barbers")
-public class BarberController {
-    final BarberService barberService;
+@RequestMapping(path = "/barber-barbershops")
+public class BarberBarbershopController {
 
-    public BarberController(BarberService barberService) {
-        this.barberService = barberService;
+    final BarberBarbershopService barberBarbershopService;
+
+    public BarberBarbershopController(BarberBarbershopService barberBarbershopService) {
+        this.barberBarbershopService = barberBarbershopService;
     }
 
     @PostMapping
-    public ResponseEntity<Barber> insert(@RequestBody Barber obj){
-        obj = barberService.insert(obj);
-        return ResponseEntity.status(HttpStatus.CREATED).body(obj);
+    public ResponseEntity<BarberBarbershopResponse> insert(
+            @RequestBody BarberBarbershopRequest request) {
+
+        BarberBarbershop association = barberBarbershopService.insert(
+                request.barberId(),
+                request.barbershopId(),
+                request.commissionPercentage()
+        );
+
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(barberBarbershopService.toResponse(association));
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Barber> findByID(@PathVariable Long id){
+    public ResponseEntity<BarberBarbershopResponse> findByID(@PathVariable Long id) {
 
-        Barber obj = barberService.findByID(id);
+        BarberBarbershop obj = barberBarbershopService.findByID(id);
 
-        return ResponseEntity.ok(obj);
+        return ResponseEntity.ok(barberBarbershopService.toResponse(obj));
     }
 
     @GetMapping
-    public ResponseEntity<List<Barber>> findAll(){
-        List<Barber> obj = barberService.findAll();
+    public ResponseEntity<List<BarberBarbershopResponse>> findAll() {
+
+        List<BarberBarbershopResponse> obj =
+                barberBarbershopService.findAll()
+                        .stream()
+                        .map(barberBarbershopService::toResponse)
+                        .toList();
+
         return ResponseEntity.ok(obj);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Barber> update(@PathVariable Long id, @RequestBody Barber obj){
+    public ResponseEntity<BarberBarbershopResponse> update(
+            @PathVariable Long id,
+            @RequestBody BarberBarbershopUpdateRequest request) {
 
-        Barber barber = barberService.findByID(id);
+        BarberBarbershop association = barberBarbershopService.update(
+                id,
+                request.commissionPercentage(),
+                request.active()
+        );
 
-        Barber updatedBarber = barberService.update(barber, obj);
-        return ResponseEntity.ok(updatedBarber);
+        return ResponseEntity.ok(barberBarbershopService.toResponse(association));
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> delete(@PathVariable Long id){
+    public ResponseEntity<Void> delete(@PathVariable Long id) {
 
-        barberService.findByID(id);
+        barberBarbershopService.deleteById(id);
 
-        barberService.deleteByID(id);
         return ResponseEntity.noContent().build();
     }
-
 }
