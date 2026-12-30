@@ -123,4 +123,5 @@ public class BarberBarbershop {
     public void setBarbershop(Barbershop barbershop) {
         this.barbershop = barbershop;
     }
+
 }
