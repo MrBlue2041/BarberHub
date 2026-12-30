@@ -2,7 +2,9 @@
 
 Plataforma para gerenciamento de barbearias, desenvolvida com Java e Spring Boot.
 
-O projeto permite que uma conta gerencie múltiplas barbearias, cadastre barbeiros e defina os vínculos entre eles. A proposta é desenvolver também o gerenciamento de serviços, clientes e agendamentos.
+O BarberHub é um sistema de gerenciamento para barbearias, projetado para permitir que uma conta administre múltiplas barbearias, gerencie barbeiros, serviços e agendamentos.
+
+O projeto também tem como objetivo oferecer agendamento online para clientes, sem a necessidade de criação de conta, facilitando a gestão da rotina das barbearias.
 
 ## Funcionalidades implementadas
 
@@ -13,6 +15,13 @@ O projeto permite que uma conta gerencie múltiplas barbearias, cadastre barbeir
 - Relacionamento entre barbeiros e barbearias.
 - Definição de comissão por barbeiro em cada barbearia.
 - Consulta dos vínculos entre barbeiros e barbearias.
+- Cadastro e gerenciamento de serviços.
+- Associação de serviços às barbearias.
+- Criação de agendamentos.
+- Validação de barbeiros, barbearias e serviços durante o agendamento.
+- Verificação de conflitos de horários.
+- Registro do preço e da duração do serviço no momento do agendamento.
+- Gerenciamento de status dos agendamentos.
 
 ## Tecnologias
 
@@ -24,9 +33,9 @@ O projeto permite que uma conta gerencie múltiplas barbearias, cadastre barbeir
 - Flyway
 - Maven
 
-## Estrutura
+## Estrutura do projeto
 
-O projeto utiliza uma organização por módulos, com separação entre controllers, services, repositories, entities e DTOs.
+O projeto utiliza uma arquitetura modular, com separação de responsabilidades entre controllers, services, repositories, entities e DTOs.
 
 Módulos atuais:
 
@@ -34,19 +43,23 @@ Módulos atuais:
 - `barbershop`
 - `barber`
 - `barberbarbershop`
+- `service`
+- `appointment`
 
 ## Próximas implementações
 
-- Cadastro de serviços.
-- Cadastro de clientes.
-- Agendamentos.
-- Disponibilidade e horários dos barbeiros.
+- Definição dos horários de atendimento dos barbeiros.
+- Cadastro de bloqueios de horários e exceções na agenda.
+- Gerenciamento de clientes.
+- Validação de disponibilidade antes da confirmação dos agendamentos.
 - Autenticação e autorização.
 - Páginas públicas para as barbearias.
-- Personalização das páginas.
+- Agendamento online para clientes.
+- Notificações e integração com WhatsApp.
+- Relatórios gerenciais.
+- Personalização das páginas das barbearias.
 - Gerenciamento de planos SaaS.
 
 ## Desenvolvedor
 
 Juliano Ferreira — [@MrBlue2041](https://github.com/MrBlue2041)
-
